@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "title": "Breathe: The Weight of Air",
+    "version": 1,
+    "modes": ["Empathy", "Observer", "Creator"],
+    "acts": [
+      {"id": "act1", "chapters": [1, 2, 3, 4, 5], "label": "Formation and Collapse"},
+      {"id": "act2", "chapters": [6, 7, 8, 9, 10], "label": "Descent and Reflection"},
+      {"id": "act3", "chapters": [11, 12, 13, 14, 15], "label": "Reconstruction and Conflict"},
+      {"id": "act4", "chapters": [16, 17, 18, 19, 20], "label": "Integration and Legacy"}
+    ]
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Calibration",
+      "hub": true,
+      "description": "Breathing calibration; choose mode; AI begins learning.",
+      "nodes": [
+        {"id": "intro-breathe", "type": "calibration", "emotion": "neutral"},
+        {"id": "mode-select", "type": "choice", "options": ["Empathy", "Observer", "Creator"]}
+      ],
+      "branches": {
+        "Empathy": {"to": 2},
+        "Observer": {"to": 2},
+        "Creator": {"to": 2}
+      }
+    },
+    {
+      "id": 2,
+      "title": "Jax’s kinetic past",
+      "description": "Free roam scenes of movement; establish baseline.",
+      "nodes": [
+        {"id": "jax-past-free", "type": "free-roam", "emotion": "energy"}
+      ],
+      "branches": {"default": {"to": 3}}
+    },
+    {
+      "id": 3,
+      "title": "Assault reconstruction",
+      "description": "Fragmented branching memory reconstruction.",
+      "nodes": [
+        {"id": "assault-fragments", "type": "branching", "emotion": "fear"}
+      ],
+      "branches": {"to": 4}
+    },
+    {
+      "id": 4,
+      "title": "Collapse transition",
+      "description": "Single-tap to breathe in sync to traverse.",
+      "nodes": [
+        {"id": "collapse-breathe", "type": "tap-sync", "emotion": "shock"}
+      ],
+      "branches": {
+        "to": 5,
+        "choice": [
+          {"label": "Enter coma perspective", "to": 6},
+          {"label": "Shift to Mia’s narration", "to": 7}
+        ]
+      }
+    },
+    {"id": 5, "title": "Interlude", "nodes": [{"id": "interlude", "type": "transition", "emotion": "numb"}], "branches": {"to": 6}},
+    {
+      "id": 6,
+      "title": "ICU Hub",
+      "description": "360° sphere; gaze or drag.",
+      "nodes": [
+        {"id": "icu-360", "type": "sphere", "emotion": "fragility"}
+      ],
+      "branches": {"to": 7}
+    },
+    {
+      "id": 7,
+      "title": "Leila’s notes",
+      "nodes": [
+        {"id": "leila-notes", "type": "explore", "emotion": "care"}
+      ],
+      "branches": {"to": 8}
+    },
+    {
+      "id": 8,
+      "title": "Renee’s prayers",
+      "nodes": [
+        {"id": "renee-prayers", "type": "explore", "emotion": "faith"}
+      ],
+      "branches": {"to": 9}
+    },
+    {
+      "id": 9,
+      "title": "Jax’s inner monologue",
+      "nodes": [
+        {"id": "jax-inner", "type": "overlay", "emotion": "isolation"}
+      ],
+      "branches": {"to": 10}
+    },
+    {
+      "id": 10,
+      "title": "Flashback overlays",
+      "nodes": [
+        {"id": "family-fragments", "type": "flashback", "emotion": "nostalgia"}
+      ],
+      "branches": {"to": 11}
+    },
+    {
+      "id": 11,
+      "title": "Dual timelines",
+      "description": "Split into A-Plot and B-Plot.",
+      "nodes": [
+        {"id": "dual-switch", "type": "switch", "emotion": "tension"}
+      ],
+      "branches": {"to": 12}
+    },
+    {
+      "id": 12,
+      "title": "A-Plot: Recovery",
+      "nodes": [
+        {"id": "recovery-online", "type": "sequence", "emotion": "hope"}
+      ],
+      "branches": {"to": 13}
+    },
+    {
+      "id": 13,
+      "title": "B-Plot: Family strain",
+      "nodes": [
+        {"id": "family-strain", "type": "dialogue", "emotion": "conflict"}
+      ],
+      "branches": {"to": 14}
+    },
+    {
+      "id": 14,
+      "title": "Perspective switch",
+      "nodes": [
+        {"id": "faces-hover", "type": "perspective", "emotion": "flux"}
+      ],
+      "branches": {"to": 15}
+    },
+    {
+      "id": 15,
+      "title": "Conditional dialogues",
+      "nodes": [
+        {"id": "conditional-dialogue", "type": "conditional", "requires": ["empathy>0.5"], "emotion": "vulnerability"}
+      ],
+      "branches": {"to": 16}
+    },
+    {
+      "id": 16,
+      "title": "Linear momentum",
+      "nodes": [
+        {"id": "momentum", "type": "linear", "emotion": "resolve"}
+      ],
+      "branches": {"to": 17}
+    },
+    {
+      "id": 17,
+      "title": "Heartbeat sync",
+      "nodes": [
+        {"id": "heartbeat-mic", "type": "bio", "emotion": "intimacy"}
+      ],
+      "branches": {"to": 18}
+    },
+    {
+      "id": 18,
+      "title": "Breathing sync",
+      "nodes": [
+        {"id": "breath-sync", "type": "bio", "emotion": "presence"}
+      ],
+      "branches": {"to": 19}
+    },
+    {
+      "id": 19,
+      "title": "Montage builder",
+      "nodes": [
+        {"id": "montage", "type": "builder", "emotion": "agency"}
+      ],
+      "branches": {"to": 20}
+    },
+    {
+      "id": 20,
+      "title": "Ending variants",
+      "nodes": [
+        {"id": "silent-resolution", "type": "ending", "variant": "Silent Resolution", "emotion": "acceptance"},
+        {"id": "shared-breath", "type": "ending", "variant": "Shared Breath", "emotion": "connection"}
+      ],
+      "branches": {"end": true}
+    }
+  ]
+}
