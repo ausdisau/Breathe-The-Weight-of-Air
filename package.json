@@ -1,0 +1,30 @@
+{
+  "name": "breathe-interactive-prototype",
+  "version": "1.0.0",
+  "description": "Interactive prototype flow for 'Breathe: The Weight of Air' - A participatory cinematic memoir",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Build process for production deployment'",
+    "test": "echo 'Test suite for interactive components'"
+  },
+  "keywords": [
+    "interactive-storytelling",
+    "accessibility",
+    "disability-narrative",
+    "emotional-ai",
+    "breathing-meditation",
+    "immersive-experience"
+  ],
+  "author": "Interactive Design Team",
+  "license": "MIT",
+  "dependencies": {
+    "web-audio-api": "^1.0.0",
+    "emotion-recognition": "^2.1.0",
+    "accessibility-tools": "^1.5.0"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}

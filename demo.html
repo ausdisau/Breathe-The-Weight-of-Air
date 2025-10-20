@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathe: The Weight of Air - Demo Launch</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .demo-container {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .demo-title {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #4a90e2, #7ed321, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .demo-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .demo-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+        
+        .demo-actions {
+            margin-top: 3rem;
+        }
+        
+        .launch-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #e94560, #ff6b6b);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .launch-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.3);
+        }
+        
+        .launch-button.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .launch-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+        
+        .accessibility-notice {
+            background: rgba(74, 144, 226, 0.2);
+            border: 1px solid rgba(74, 144, 226, 0.4);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .breathing-demo {
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .breath-circle-demo {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(83, 52, 131, 0.6);
+            border-radius: 50%;
+            animation: breathe-demo 4s infinite ease-in-out;
+        }
+        
+        @keyframes breathe-demo {
+            0%, 100% {
+                transform: scale(1);
+                border-color: rgba(83, 52, 131, 0.6);
+            }
+            50% {
+                transform: scale(1.3);
+                border-color: rgba(83, 52, 131, 1);
+            }
+        }
+        
+        .breath-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-title {
+                font-size: 2rem;
+            }
+            
+            .demo-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .demo-actions {
+                flex-direction: column;
+            }
+            
+            .launch-button {
+                display: block;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1 class="demo-title">Breathe: The Weight of Air</h1>
+        <p class="demo-subtitle">
+            An interactive prototype exploring disability, family, and resilience through 
+            immersive storytelling that adapts to your emotional responses and breathing patterns.
+        </p>
+        
+        <div class="breathing-demo">
+            <div class="breath-circle-demo"></div>
+            <span class="breath-text">Breathe with the story</span>
+        </div>
+        
+        <div class="demo-features">
+            <div class="feature-card">
+                <div class="feature-icon">🫁</div>
+                <div class="feature-title">Breathing Synchronization</div>
+                <div class="feature-description">
+                    Real-time breathing calibration that adapts the experience to your natural rhythm
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <div class="feature-title">Emotion AI</div>
+                <div class="feature-description">
+                    Intelligent system that detects your emotional state and adapts content accordingly
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">♿</div>
+                <div class="feature-title">Full Accessibility</div>
+                <div class="feature-description">
+                    AUSLAN interpretation, captions, audio descriptions, and keyboard navigation
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <div class="feature-title">20 Interactive Chapters</div>
+                <div class="feature-description">
+                    Branching narrative with multiple perspectives and user-driven choices
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎵</div>
+                <div class="feature-title">Adaptive Audio</div>
+                <div class="feature-description">
+                    Dynamic soundscapes that respond to emotions and environmental conditions
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <div class="feature-title">BreathPrint System</div>
+                <div class="feature-description">
+                    Personal emotional signatures saved as unique digital fingerprints
+                </div>
+            </div>
+        </div>
+        
+        <div class="accessibility-notice">
+            <strong>♿ Accessibility First:</strong> This experience is designed to be fully accessible. 
+            All features work with screen readers, keyboard navigation, and assistive technologies. 
+            Audio descriptions and sign language interpretation are available throughout.
+        </div>
+        
+        <div class="demo-actions">
+            <a href="index.html" class="launch-button">
+                🚀 Launch Full Experience
+            </a>
+            <button class="launch-button secondary" onclick="showSystemCheck()">
+                🔧 System Check
+            </button>
+            <a href="README.md" class="launch-button secondary" target="_blank">
+                📚 Read Documentation
+            </a>
+        </div>
+        
+        <div id="system-check" style="display: none; margin-top: 2rem; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 8px;">
+            <h3>System Compatibility Check</h3>
+            <div id="check-results"></div>
+        </div>
+    </div>
+
+    <script>
+        function showSystemCheck() {
+            const systemCheck = document.getElementById('system-check');
+            const results = document.getElementById('check-results');
+            
+            systemCheck.style.display = 'block';
+            
+            let checkResults = [];
+            
+            // Check Web Audio API
+            if (window.AudioContext || window.webkitAudioContext) {
+                checkResults.push('✅ Web Audio API supported');
+            } else {
+                checkResults.push('❌ Web Audio API not supported');
+            }
+            
+            // Check MediaDevices API
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                checkResults.push('✅ Microphone access available');
+            } else {
+                checkResults.push('⚠️ Microphone access not available (optional)');
+            }
+            
+            // Check Local Storage
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                checkResults.push('✅ Local storage available');
+            } catch (e) {
+                checkResults.push('❌ Local storage not available');
+            }
+            
+            // Check Speech Synthesis
+            if ('speechSynthesis' in window) {
+                checkResults.push('✅ Speech synthesis available');
+            } else {
+                checkResults.push('⚠️ Speech synthesis not available (affects audio descriptions)');
+            }
+            
+            // Check CSS Grid support
+            if (CSS.supports('display', 'grid')) {
+                checkResults.push('✅ Modern CSS features supported');
+            } else {
+                checkResults.push('⚠️ Limited CSS support (may affect layout)');
+            }
+            
+            // Check JavaScript features
+            try {
+                eval('class Test {}; const arrow = () => {}; const {destructure} = {};');
+                checkResults.push('✅ Modern JavaScript supported');
+            } catch (e) {
+                checkResults.push('❌ Modern JavaScript not supported');
+            }
+            
+            results.innerHTML = checkResults.join('<br>');
+            
+            // Add recommendation
+            const compatibleFeatures = checkResults.filter(r => r.startsWith('✅')).length;
+            const totalFeatures = checkResults.length;
+            
+            if (compatibleFeatures === totalFeatures) {
+                results.innerHTML += '<br><br><strong style="color: #7ed321;">🎉 Full compatibility! All features will work perfectly.</strong>';
+            } else if (compatibleFeatures >= totalFeatures * 0.8) {
+                results.innerHTML += '<br><br><strong style="color: #f39c12;">⚡ Good compatibility! Most features will work well.</strong>';
+            } else {
+                results.innerHTML += '<br><br><strong style="color: #e94560;">⚠️ Limited compatibility. Some features may not work as expected.</strong>';
+            }
+        }
+        
+        // Preload check on page load
+        window.addEventListener('load', () => {
+            // Subtle animation for breathing circle
+            const circle = document.querySelector('.breath-circle-demo');
+            circle.addEventListener('animationiteration', () => {
+                // Could add interaction feedback here
+            });
+        });
+    </script>
+</body>
+</html>
