@@ -1,0 +1,346 @@
+[
+  {
+    "id": "intro_hub",
+    "chapter": 0,
+    "title": "Intro Hub",
+    "cluster": "intro",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "neutral",
+    "description": "Fade-in breathing calibration and mode selection.",
+    "type": "hub",
+    "branches": [
+      { "id": "begin_empathy", "label": "Empathy Mode", "targetSceneId": "ch1_jax_past" },
+      { "id": "begin_observer", "label": "Observer Mode", "targetSceneId": "ch1_jax_past" },
+      { "id": "begin_creator", "label": "Creator Mode", "targetSceneId": "ch1_jax_past" }
+    ]
+  },
+  {
+    "id": "ch1_jax_past",
+    "chapter": 1,
+    "title": "Jax’s kinetic past",
+    "cluster": "act1",
+    "pov": "jax",
+    "plot": "main",
+    "tone": "hope",
+    "description": "Free roam scenes with kinetic motion memories.",
+    "type": "free_roam",
+    "branches": [
+      { "id": "to_assault_recon", "label": "Continue", "targetSceneId": "ch2_assault_reconstruction" }
+    ]
+  },
+  {
+    "id": "ch2_assault_reconstruction",
+    "chapter": 2,
+    "title": "Assault reconstruction",
+    "cluster": "act1",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "anger",
+    "description": "Fragmented branching reconstruction.",
+    "type": "reconstruction",
+    "branches": [
+      { "id": "to_collapse", "label": "Continue", "targetSceneId": "ch3_collapse_transition" }
+    ]
+  },
+  {
+    "id": "ch3_collapse_transition",
+    "chapter": 3,
+    "title": "Collapse",
+    "cluster": "act1",
+    "pov": "jax",
+    "plot": "main",
+    "tone": "fear",
+    "description": "Single-tap to breathe in sync.",
+    "type": "transition",
+    "branches": [
+      {
+        "id": "branch_coma",
+        "label": "Enter coma perspective",
+        "targetSceneId": "ch4_coma_perspective",
+        "condition": { "minEmpathy": 35 }
+      },
+      {
+        "id": "branch_mia",
+        "label": "Shift to Mia’s narration",
+        "targetSceneId": "ch5_mia_narration"
+      }
+    ]
+  },
+  {
+    "id": "ch4_coma_perspective",
+    "chapter": 4,
+    "title": "Coma perspective",
+    "cluster": "act1",
+    "pov": "jax",
+    "plot": "main",
+    "tone": "guilt",
+    "description": "Interior coma space.",
+    "type": "coma",
+    "branches": [
+      { "id": "to_icu_hub", "label": "Continue", "targetSceneId": "ch6_icu_hub" }
+    ]
+  },
+  {
+    "id": "ch5_mia_narration",
+    "chapter": 5,
+    "title": "Mia’s narration",
+    "cluster": "act1",
+    "pov": "mia",
+    "plot": "main",
+    "tone": "guilt",
+    "description": "Mia reframes the collapse.",
+    "type": "narration",
+    "branches": [
+      { "id": "to_icu_hub_from_mia", "label": "Continue", "targetSceneId": "ch6_icu_hub" }
+    ]
+  },
+  {
+    "id": "ch6_icu_hub",
+    "chapter": 6,
+    "title": "ICU hub",
+    "cluster": "act2",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "neutral",
+    "description": "360° environment with gaze/drag.",
+    "type": "icu_hub",
+    "branches": [
+      { "id": "explore_leila", "label": "Leila’s notes", "targetSceneId": "ch7_leila_notes" },
+      { "id": "explore_renee", "label": "Renee’s prayers", "targetSceneId": "ch8_renee_prayers" },
+      { "id": "explore_jax_inner", "label": "Jax’s inner monologue", "targetSceneId": "ch9_jax_monologue" },
+      { "id": "to_memory_fragments", "label": "Continue", "targetSceneId": "ch10_memory_fragments" }
+    ]
+  },
+  {
+    "id": "ch7_leila_notes",
+    "chapter": 7,
+    "title": "Leila’s notes",
+    "cluster": "act2",
+    "pov": "leila",
+    "plot": "main",
+    "tone": "hope",
+    "description": "Flashback overlays from notes.",
+    "type": "flashback",
+    "branches": [
+      { "id": "back_to_icu_from_leila", "label": "Back", "targetSceneId": "ch6_icu_hub" },
+      { "id": "to_memory_fragments_from_leila", "label": "Continue", "targetSceneId": "ch10_memory_fragments" }
+    ]
+  },
+  {
+    "id": "ch8_renee_prayers",
+    "chapter": 8,
+    "title": "Renee’s prayers",
+    "cluster": "act2",
+    "pov": "renee",
+    "plot": "main",
+    "tone": "peace",
+    "description": "Whispered prayers and quiet room tone.",
+    "type": "dialogue",
+    "branches": [
+      { "id": "back_to_icu_from_renee", "label": "Back", "targetSceneId": "ch6_icu_hub" },
+      { "id": "to_memory_fragments_from_renee", "label": "Continue", "targetSceneId": "ch10_memory_fragments" }
+    ]
+  },
+  {
+    "id": "ch9_jax_monologue",
+    "chapter": 9,
+    "title": "Jax’s inner monologue",
+    "cluster": "act2",
+    "pov": "jax",
+    "plot": "main",
+    "tone": "fear",
+    "description": "Interior voiceover and sensory fragments.",
+    "type": "dialogue",
+    "branches": [
+      { "id": "back_to_icu_from_jax", "label": "Back", "targetSceneId": "ch6_icu_hub" },
+      { "id": "to_memory_fragments_from_jax", "label": "Continue", "targetSceneId": "ch10_memory_fragments" }
+    ]
+  },
+  {
+    "id": "ch10_memory_fragments",
+    "chapter": 10,
+    "title": "Memory fragments",
+    "cluster": "act2",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "neutral",
+    "description": "Family memory fragments align.",
+    "type": "flashback",
+    "branches": [
+      { "id": "to_dual_timelines", "label": "Continue", "targetSceneId": "ch11_dual_timelines" }
+    ]
+  },
+  {
+    "id": "ch11_dual_timelines",
+    "chapter": 11,
+    "title": "Reconstruction: dual timelines",
+    "cluster": "act3",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "neutral",
+    "description": "Switch A/B plots via floating faces.",
+    "type": "dialogue",
+    "perspectiveOptions": ["jax", "family"],
+    "branches": [
+      { "id": "to_recovery_a", "label": "A-Plot (Jax)", "targetSceneId": "ch12_recovery_online" },
+      { "id": "to_family_b", "label": "B-Plot (Family)", "targetSceneId": "ch13_family_strain" }
+    ]
+  },
+  {
+    "id": "ch12_recovery_online",
+    "chapter": 12,
+    "title": "Jax’s recovery and online emergence",
+    "cluster": "act3",
+    "pov": "jax",
+    "plot": "A",
+    "tone": "hope",
+    "description": "Conditional dialogues unlocked by empathy.",
+    "type": "dialogue",
+    "branches": [
+      {
+        "id": "to_conflict_resolution",
+        "label": "Continue",
+        "targetSceneId": "ch14_conflict_resolution",
+        "condition": { "minEmpathy": 45 }
+      },
+      { "id": "to_family_strain_from_a", "label": "Switch to B-Plot", "targetSceneId": "ch13_family_strain" }
+    ]
+  },
+  {
+    "id": "ch13_family_strain",
+    "chapter": 13,
+    "title": "Family dynamics under strain",
+    "cluster": "act3",
+    "pov": "family",
+    "plot": "B",
+    "tone": "guilt",
+    "description": "Stress test of relationships.",
+    "type": "dialogue",
+    "branches": [
+      { "id": "to_conflict_resolution_from_b", "label": "Continue", "targetSceneId": "ch14_conflict_resolution" },
+      { "id": "to_recovery_from_b", "label": "Switch to A-Plot", "targetSceneId": "ch12_recovery_online" }
+    ]
+  },
+  {
+    "id": "ch14_conflict_resolution",
+    "chapter": 14,
+    "title": "Conflict and reconciliation",
+    "cluster": "act3",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "peace",
+    "description": "Conditional beat if empathy sufficient.",
+    "type": "dialogue",
+    "branches": [
+      { "id": "to_synthesis", "label": "Continue", "targetSceneId": "ch15_synthesis" }
+    ]
+  },
+  {
+    "id": "ch15_synthesis",
+    "chapter": 15,
+    "title": "Synthesis",
+    "cluster": "act3",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "hope",
+    "description": "Integration of A/B lines.",
+    "type": "dialogue",
+    "branches": [
+      { "id": "to_integration", "label": "Continue", "targetSceneId": "ch16_integration" }
+    ]
+  },
+  {
+    "id": "ch16_integration",
+    "chapter": 16,
+    "title": "Integration",
+    "cluster": "act4",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "neutral",
+    "description": "Linear flow resumes.",
+    "type": "dialogue",
+    "branches": [
+      { "id": "to_sync", "label": "Continue", "targetSceneId": "ch17_sync" }
+    ]
+  },
+  {
+    "id": "ch17_sync",
+    "chapter": 17,
+    "title": "Shared rhythm",
+    "cluster": "act4",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "peace",
+    "description": "Heartbeat/microphone sync breathing.",
+    "type": "transition",
+    "branches": [
+      { "id": "to_montage_builder", "label": "Continue", "targetSceneId": "ch18_montage_builder" }
+    ]
+  },
+  {
+    "id": "ch18_montage_builder",
+    "chapter": 18,
+    "title": "Montage builder",
+    "cluster": "act4",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "hope",
+    "description": "Compose final sequence from collected clips.",
+    "type": "montage",
+    "branches": [
+      {
+        "id": "to_ending_choice",
+        "label": "Continue",
+        "targetSceneId": "ch19_endings"
+      }
+    ]
+  },
+  {
+    "id": "ch19_endings",
+    "chapter": 19,
+    "title": "Ending variants",
+    "cluster": "act5",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "peace",
+    "description": "Choose ending or auto-select by inputs.",
+    "type": "dialogue",
+    "branches": [
+      {
+        "id": "ending_silent",
+        "label": "Silent Resolution",
+        "targetSceneId": "ending_silent_resolution"
+      },
+      {
+        "id": "ending_shared",
+        "label": "Shared Breath",
+        "targetSceneId": "ending_shared_breath"
+      }
+    ]
+  },
+  {
+    "id": "ending_silent_resolution",
+    "chapter": 20,
+    "title": "Silent Resolution",
+    "cluster": "act5",
+    "pov": "jax",
+    "plot": "main",
+    "tone": "peace",
+    "description": "Jax narrates one final line.",
+    "type": "ending",
+    "branches": []
+  },
+  {
+    "id": "ending_shared_breath",
+    "chapter": 20,
+    "title": "Shared Breath",
+    "cluster": "act5",
+    "pov": "omniscient",
+    "plot": "main",
+    "tone": "hope",
+    "description": "Audience voice input merges into ambient.",
+    "type": "ending",
+    "branches": []
+  }
+]
