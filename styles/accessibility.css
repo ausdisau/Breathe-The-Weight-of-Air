@@ -1,0 +1,342 @@
+/* Accessibility Features and Inclusive Design */
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --color-primary: #000000;
+    --color-secondary: #ffffff;
+    --color-accent: #ffff00;
+    --color-highlight: #ff0000;
+    --color-breath: #00ff00;
+  }
+  
+  .chapter-link,
+  .toggle-btn,
+  .mode-selector select {
+    border-width: 2px;
+  }
+  
+  .breath-circle,
+  .breath-circle-small {
+    border-width: 3px;
+  }
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .breath-circle,
+  .breath-circle-small,
+  .calibration-circle {
+    animation: none;
+  }
+  
+  .adaptive-lighting {
+    transition: none;
+  }
+  
+  .scene-display {
+    transition: none;
+  }
+}
+
+/* AUSLAN Interpreter Window */
+.auslan-window {
+  position: fixed;
+  bottom: calc(var(--hud-height) + var(--spacing-md));
+  right: var(--spacing-md);
+  width: 200px;
+  height: 150px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 100;
+  transition: all var(--transition-normal);
+}
+
+.auslan-window.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+
+.auslan-window video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Captions Display */
+.captions-display {
+  position: fixed;
+  bottom: calc(var(--hud-height) + var(--spacing-md));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80%;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  text-align: center;
+  z-index: 100;
+  transition: all var(--transition-normal);
+}
+
+.captions-display.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  pointer-events: none;
+}
+
+.captions-display p {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* Focus Indicators */
+.focus-trap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.focus-indicator {
+  position: absolute;
+  border: 3px solid var(--color-highlight);
+  border-radius: 4px;
+  pointer-events: none;
+  transition: all var(--transition-fast);
+  z-index: 10000;
+}
+
+/* Screen Reader Announcements */
+.sr-announcement {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.sr-announcement.active {
+  position: static;
+  width: auto;
+  height: auto;
+  background: var(--color-highlight);
+  color: white;
+  padding: var(--spacing-sm);
+  border-radius: 4px;
+  font-weight: bold;
+  z-index: 10000;
+}
+
+/* Keyboard Navigation Helpers */
+.keyboard-user *:focus {
+  outline: 3px solid var(--color-highlight);
+  outline-offset: 2px;
+}
+
+.keyboard-user .chapter-link:focus {
+  background: rgba(233, 69, 96, 0.2);
+}
+
+.keyboard-user .toggle-btn:focus {
+  background: rgba(233, 69, 96, 0.2);
+  border-color: var(--color-highlight);
+}
+
+/* Voice Control Indicators */
+.voice-control-active .interaction-layer::after {
+  content: 'Voice control active - say "help" for commands';
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  background: rgba(83, 52, 131, 0.9);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 20px;
+  font-size: var(--font-size-sm);
+  animation: fade-pulse 2s infinite ease-in-out;
+}
+
+/* Touch Accessibility */
+@media (pointer: coarse) {
+  .toggle-btn,
+  .chapter-link,
+  .emotion-marker {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .timeline-track {
+    height: 12px;
+  }
+  
+  .emotion-marker {
+    width: 16px;
+    height: 16px;
+    top: -2px;
+  }
+}
+
+/* Large Text Support */
+@media (min-resolution: 120dpi) and (max-resolution: 200dpi) {
+  :root {
+    --font-size-base: 1.1rem;
+    --font-size-sm: 0.95rem;
+    --font-size-lg: 1.3rem;
+  }
+}
+
+/* Extra Large Text */
+.large-text {
+  --font-size-base: 1.25rem;
+  --font-size-sm: 1.1rem;
+  --font-size-lg: 1.5rem;
+  --font-size-xl: 1.75rem;
+}
+
+.large-text .captions-display p {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+/* Color Blind Accessibility */
+.colorblind-friendly {
+  --color-calm: #0173b2;
+  --color-anxiety: #de8f05;
+  --color-hope: #029e73;
+  --color-grief: #cc78bc;
+  --color-love: #ca9161;
+}
+
+.colorblind-friendly .emotion-marker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+
+.colorblind-friendly .emotion-marker.calm::after { content: '●'; }
+.colorblind-friendly .emotion-marker.anxiety::after { content: '▲'; }
+.colorblind-friendly .emotion-marker.hope::after { content: '♦'; }
+.colorblind-friendly .emotion-marker.grief::after { content: '■'; }
+.colorblind-friendly .emotion-marker.love::after { content: '★'; }
+
+/* Motor Impairment Support */
+.motor-assist .toggle-btn,
+.motor-assist .chapter-link {
+  padding: var(--spacing-md);
+  margin: var(--spacing-xs);
+}
+
+.motor-assist .timeline-track {
+  height: 20px;
+  cursor: pointer;
+}
+
+.motor-assist .emotion-marker {
+  width: 20px;
+  height: 20px;
+  top: 0;
+}
+
+/* Cognitive Load Reduction */
+.simple-mode .emotional-timeline {
+  display: none;
+}
+
+.simple-mode .chapter-emotion {
+  display: none;
+}
+
+.simple-mode .accessibility-controls {
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.simple-mode .toggle-btn .label {
+  font-size: var(--font-size-base);
+}
+
+/* Seizure Prevention */
+@media (prefers-reduced-motion: reduce) {
+  .adaptive-lighting,
+  .breathing-animation,
+  .breath-circle,
+  .breath-circle-small {
+    animation: none !important;
+  }
+}
+
+.no-flash * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Language Support */
+[lang="en-AU"] .auslan-window {
+  display: block;
+}
+
+[lang="en-US"] .asl-window {
+  display: block;
+}
+
+[lang="en-GB"] .bsl-window {
+  display: block;
+}
+
+/* Responsive Accessibility */
+@media (max-width: 768px) {
+  .auslan-window {
+    width: 150px;
+    height: 112px;
+    bottom: calc(var(--hud-height) + 60px);
+  }
+  
+  .captions-display {
+    max-width: 95%;
+    bottom: calc(var(--hud-height) + 60px);
+  }
+}
+
+@media (max-width: 480px) {
+  .auslan-window {
+    width: 120px;
+    height: 90px;
+  }
+  
+  .captions-display {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-sm);
+  }
+}
+
+/* Print Accessibility */
+@media print {
+  .auslan-window,
+  .captions-display,
+  .breathing-indicator {
+    display: none !important;
+  }
+  
+  .chapter-link::after {
+    content: " (Chapter " attr(data-chapter) ")";
+  }
+  
+  .emotion-marker::after {
+    content: " [" attr(data-emotion) "]";
+  }
+}
