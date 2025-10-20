@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathe: The Weight of Air - Interactive Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Breathing Calibration Overlay -->
+    <div id="calibration-overlay" class="overlay active">
+        <div class="calibration-content">
+            <h1>Breathe: The Weight of Air</h1>
+            <div class="breathing-circle" id="breathing-circle"></div>
+            <p class="instruction" id="calibration-instruction">Follow the circle. Breathe in...</p>
+            <div class="mode-selection" id="mode-selection" style="display: none;">
+                <h2>Choose Your Journey</h2>
+                <div class="mode-buttons">
+                    <button class="mode-btn" data-mode="empathy">
+                        <span class="mode-icon">💙</span>
+                        <span class="mode-title">Empathy Mode</span>
+                        <span class="mode-desc">Guided experience with emotional feedback</span>
+                    </button>
+                    <button class="mode-btn" data-mode="observer">
+                        <span class="mode-icon">👁️</span>
+                        <span class="mode-title">Observer Mode</span>
+                        <span class="mode-desc">Cinematic flow, story progresses automatically</span>
+                    </button>
+                    <button class="mode-btn" data-mode="creator">
+                        <span class="mode-icon">✨</span>
+                        <span class="mode-title">Creator Mode</span>
+                        <span class="mode-desc">Non-linear assembly with editable overlays</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interface -->
+    <div id="main-interface" class="main-interface">
+        <!-- Side Navigation -->
+        <nav class="side-nav" id="side-nav">
+            <div class="nav-header">
+                <h3>Chapters</h3>
+                <button class="nav-toggle" id="nav-toggle">☰</button>
+            </div>
+            <div class="chapter-list" id="chapter-list"></div>
+            <div class="emotional-timeline">
+                <h4>Emotional Timeline</h4>
+                <canvas id="emotion-timeline" width="200" height="100"></canvas>
+                <input type="range" id="timeline-scrubber" min="0" max="20" value="0" step="1">
+            </div>
+        </nav>
+
+        <!-- Central Viewport -->
+        <main class="viewport" id="viewport">
+            <div class="scene-container" id="scene-container">
+                <div class="scene-background" id="scene-background"></div>
+                <div class="scene-content" id="scene-content">
+                    <h2 class="scene-title" id="scene-title"></h2>
+                    <p class="scene-text" id="scene-text"></p>
+                    <div class="scene-media" id="scene-media"></div>
+                </div>
+                <div class="branch-options" id="branch-options"></div>
+                <div class="perspective-icons" id="perspective-icons"></div>
+            </div>
+
+            <!-- Accessibility Overlay -->
+            <div class="accessibility-overlay" id="accessibility-overlay" style="display: none;">
+                <div class="captions" id="captions"></div>
+                <div class="audio-description" id="audio-description"></div>
+                <div class="auslan-video" id="auslan-video"></div>
+            </div>
+        </main>
+
+        <!-- Bottom HUD -->
+        <div class="bottom-hud" id="bottom-hud">
+            <div class="breathing-indicator" id="breathing-indicator">
+                <div class="breath-wave"></div>
+                <span class="breath-text">Breathe</span>
+            </div>
+
+            <div class="hud-controls">
+                <button class="hud-btn" id="toggle-captions" title="Toggle Captions">CC</button>
+                <button class="hud-btn" id="toggle-auslan" title="Toggle AUSLAN">🤟</button>
+                <button class="hud-btn" id="toggle-audio-desc" title="Toggle Audio Description">🔊</button>
+                <button class="hud-btn" id="toggle-fullscreen" title="Fullscreen">⛶</button>
+            </div>
+
+            <div class="emotion-tracker">
+                <span class="emotion-label">Empathy: </span>
+                <div class="emotion-bar">
+                    <div class="emotion-fill" id="empathy-fill"></div>
+                </div>
+                <span class="emotion-value" id="empathy-value">0%</span>
+            </div>
+
+            <div class="scene-progress">
+                <span id="current-chapter">Chapter 1</span>
+                <span class="progress-separator">|</span>
+                <span id="scene-timer">0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Scripts -->
+    <script src="scenes.json.js"></script>
+    <script src="config.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
